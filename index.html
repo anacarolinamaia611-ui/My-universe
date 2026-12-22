@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Universe ✧</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#DCCCFB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Universe">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#B9DDF5;--lilac:#DCCCFB;--pink:#FFCFE0;--sblue:#E5F3FC;--slilac:#F0EAFE;--spink:#FFF0F5;--bg:#F8F8FC;--card:#fff;--tx:#514B60;--tx2:#9892A7;--line:#ECEAF3;--ink:#514B60}
+:root[data-theme=dark]{--sblue:#22303d;--slilac:#2c2740;--spink:#3a2732;--bg:#17151f;--card:#221f2d;--tx:#EEEAF7;--tx2:#A9A3BA;--line:#332f42}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--tx);line-height:1.45;-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:auto;padding:calc(16px + env(safe-area-inset-top)) 16px 100px;min-height:100vh}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+h1{font-size:1.35rem;font-weight:800}h2{font-size:1.05rem;margin:20px 0 10px}
+.muted{color:var(--tx2);font-size:.85rem}
+.card{background:var(--card);border-radius:20px;padding:14px;box-shadow:0 4px 18px rgba(81,75,96,.08);margin-bottom:12px}
+.row{display:flex;align-items:center;gap:10px}.grow{flex:1;min-width:0}.wrap{flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:10px 16px;border-radius:999px;background:var(--lilac);color:var(--ink);font-weight:700;min-height:42px;transition:transform .15s}
+.btn:active{transform:scale(.95)}.btn.soft{background:var(--slilac);color:var(--tx)}.btn.pink{background:var(--pink)}.btn.blue{background:var(--blue)}.btn.full{width:100%}
+.av{width:48px;height:48px;border-radius:50%;object-fit:cover;background:linear-gradient(135deg,var(--blue),var(--lilac),var(--pink));display:inline-flex;align-items:center;justify-content:center;flex:none;color:var(--ink);font-weight:800;overflow:hidden}
+.av.big{width:86px;height:86px;font-size:2rem;border:4px solid var(--card)}.av.sm{width:34px;height:34px;font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
+.stat{background:var(--slilac);border-radius:16px;padding:10px 4px;overflow-wrap:anywhere}.stat b{display:block;font-size:1.15rem}.stat span{font-size:.75rem;color:var(--tx2)}
+.stat:nth-child(3n+1){background:var(--sblue)}.stat:nth-child(3n){background:var(--spink)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.tile{aspect-ratio:1;position:relative;overflow:hidden;border-radius:10px;background:var(--slilac);display:flex;align-items:center;justify-content:center;font-size:.75rem;padding:4px;text-align:center}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile small{position:absolute;left:5px;bottom:4px;color:#fff;text-shadow:0 1px 3px #000;font-weight:700}
+.tile.tall{aspect-ratio:9/14}
+.thumb{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;background:var(--sblue);display:flex;align-items:center;justify-content:center;font-size:2rem}
+.photo{width:100%;border-radius:14px;max-height:520px;object-fit:cover;display:block}
+.banner{width:100%;height:110px;object-fit:cover;border-radius:18px;background:linear-gradient(120deg,var(--blue),var(--lilac),var(--pink));display:block}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:4px 0 8px}
+.circle{width:70px;flex:none;text-align:center;font-size:.72rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ring{width:66px;height:66px;margin:0 auto 4px;border-radius:50%;padding:3px;background:linear-gradient(135deg,var(--blue),var(--lilac),var(--pink))}
+.ring>*{width:60px;height:60px;border-radius:50%;object-fit:cover;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.4rem;border:2px solid var(--card)}
+.tag{font-size:.7rem;background:var(--spink);border-radius:99px;padding:3px 9px;font-weight:700}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);box-shadow:0 -4px 20px rgba(81,75,96,.1);display:flex;justify-content:center;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+nav button{flex:1;max-width:110px;font-size:.7rem;font-weight:700;padding:5px 0;border-radius:16px;color:var(--tx2)}
+nav button span{display:block;font-size:1.3rem}nav button.on{background:var(--slilac);color:var(--tx)}
+#sheet{position:fixed;inset:0;background:rgba(30,25,45,.45);z-index:10;display:none;align-items:flex-end;justify-content:center}
+#sheet.open{display:flex}
+.panel{background:var(--card);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:18px 18px 0;animation:up .25s}
+.actions{position:sticky;bottom:0;background:var(--card);padding:12px 0 calc(14px + env(safe-area-inset-bottom));display:flex;gap:8px}
+.actions .btn{flex:1}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 4px}
+input[type=text],input[type=date],input[type=time],textarea,select{width:100%;padding:11px 13px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg)}
+input[type=color]{width:60px;height:40px;border:0;background:none}
+textarea{min-height:80px;resize:vertical}
+textarea.diary{min-height:320px;line-height:1.8;background:var(--card)}
+.check{display:flex;gap:8px;align-items:center;font-weight:600}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 18px;border-radius:99px;font-size:.85rem;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:20;width:max-content;max-width:90vw;text-align:center}
+#toast.on{opacity:1}
+.bar{height:12px;border-radius:99px;background:var(--line);overflow:hidden;margin:3px 0 10px}.bar i{display:block;height:100%;border-radius:99px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal button{aspect-ratio:1;border-radius:12px}.cal .has{background:var(--pink);color:var(--ink);font-weight:800}.cal .sel{outline:2px solid var(--tx)}
+.fade{animation:up .25s}
+</style>
+</head>
+<body>
+<main id="app"><p class="muted">Abrindo seu universo…</p></main>
+<nav id="nav"></nav>
+<div id="sheet"></div>
+<div id="toast" role="status"></div>
+<script>
+'use strict';
+const KEY='myuniverse.v1';
+const NETS={instagram:{n:'Instagram',i:'📸',f:'followers',fl:'Seguidores',post:'publicação',list:'Publicações'},youtube:{n:'YouTube',i:'▶️',f:'subscribers',fl:'Inscritos',post:'vídeo',list:'Vídeos'},tiktok:{n:'TikTok',i:'🎵',f:'followers',fl:'Seguidores',post:'vídeo',list:'Vídeos'},twitter:{n:'Twitter/X',i:'💬',f:'followers',fl:'Seguidores',post:'postagem',list:'Postagens'}};
+
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
+const now=()=>{const d=new Date();return pad(d.getHours())+':'+pad(d.getMinutes())};
+const br=d=>d?String(d).split('-').reverse().join('/'):'';
+const num=v=>Number.isFinite(+v)&&+v>0?Math.round(+v):0;
+function fmt(n){n=num(n);const u=[[1e12,' tri'],[1e9,' bi'],[1e6,' mi'],[1e4,' mil',1e3]];for(const [min,s,div] of u)if(n>=min)return (Math.floor(n/(div||min)*10)/10).toLocaleString('pt-BR')+s;return n.toLocaleString('pt-BR')}
+/* aceita "10 mil", "2,5 milhões", "500k", "1.000.000" */
+function parseNum(t){const s=String(t).toLowerCase().replace(/\s|de$/g,'');if(s==='')return null;
+ const m=s.match(/^([\d.,]+)(mil|k|mi|milhão|milhões|milhao|milhoes|m|bi|bilhão|bilhões|bilhao|bilhoes|b|tri|trilhão|trilhões)?$/);if(!m)return NaN;
+ let n;if(m[2]){const mult=/^(mil|k)$/.test(m[2])?1e3:/^(b|bi)/.test(m[2])?1e9:/^tri/.test(m[2])?1e12:1e6;n=parseFloat((/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(m[1])?m[1].replace(/\./g,''):m[1]).replace(',','.'))*mult}
+ else{if(!/^(\d+|\d{1,3}([.,]\d{3})+)$/.test(m[1]))return NaN;n=+m[1].replace(/[.,]/g,'')}
+ return n<=Number.MAX_SAFE_INTEGER?Math.round(n):NaN}
+
+/* ---------- dados ---------- */
+function defaults(){const p=(extra)=>Object.assign({user:'meu.universo',name:'Meu Universo',photo:'',bio:'',followers:0,following:0,likes:null,views:null,postsCount:null,posts:[]},extra);
+ return{version:1,profile:{name:'Estrela',photo:'',bio:'',about:''},
+ instagram:p({stories:[],highlights:[]}),youtube:p({name:'Meu Canal',banner:'',subscribers:0,playlists:[]}),tiktok:p(),twitter:p({banner:''}),
+ diary:[],gallery:[],thoughts:{},settings:{appName:'My Universe ✧',theme:'auto',c1:'#B9DDF5',c2:'#DCCCFB',c3:'#FFCFE0'}}}
+function normalize(d){const b=defaults();if(!d||typeof d!=='object')return b;
+ for(const k in b){if(Array.isArray(b[k]))b[k]=Array.isArray(d[k])?d[k]:[];else if(b[k]&&typeof b[k]==='object')Object.assign(b[k],d[k]||{})}
+ for(const k in NETS){const n=b[k];for(const a of ['posts','stories','highlights','playlists'])if(a in n&&!Array.isArray(n[a]))n[a]=[];n.posts.forEach(x=>{if(!Array.isArray(x.list))x.list=[]})}
+ b.diary.forEach(x=>{if(!Array.isArray(x.photos))x.photos=[]});return b}
+let S=defaults(),db=null,blocked=false;const URLS={},BLOBS={};
+function load(){try{const r=localStorage.getItem(KEY);if(r)S=normalize(JSON.parse(r))}catch(e){blocked=true;try{const r=localStorage.getItem(KEY);if(r)localStorage.setItem(KEY+'.corrompido',r);blocked=false}catch(_){}toast('Não consegui ler os dados salvos. Importe um backup se precisar.')}}
+function save(){if(blocked)return false;try{localStorage.setItem(KEY,JSON.stringify(S));return true}catch(e){toast('⚠️ Não foi possível salvar: armazenamento cheio ou bloqueado.');return false}}
+const openDB=()=>new Promise((ok,no)=>{const r=indexedDB.open('myuniverse',1);r.onupgradeneeded=()=>r.result.createObjectStore('media',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)});
+const tx=(mode,fn)=>new Promise((ok,no)=>{if(!db)return no(new Error('sem IndexedDB'));const t=db.transaction('media',mode),r=fn(t.objectStore('media'));t.oncomplete=()=>ok(r.result);t.onerror=t.onabort=()=>no(t.error)});
+function register(id,blob){if(URLS[id])URL.revokeObjectURL(URLS[id]);BLOBS[id]=blob;URLS[id]=URL.createObjectURL(blob)}
+async function shrink(file){if(!/^image\/(jpeg|png|webp)$/.test(file.type))return file;
+ try{const img=await createImageBitmap(file),k=Math.min(1,1600/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);const out=await new Promise(r=>c.toBlob(r,'image/webp',.85));return out&&out.size<file.size?out:file}catch(e){return file}}
+async function addMedia(file){const blob=await shrink(file),id='m'+uid();try{await tx('readwrite',s=>s.put({id,blob}))}catch(e){toast('⚠️ Não foi possível guardar o arquivo. Libere espaço e tente de novo.');return ''}register(id,blob);checkSpace();return id}
+/* apaga do IndexedDB o que não é usado em nenhum lugar */
+function gc(){const used=JSON.stringify(S);for(const id in URLS)if(!used.includes('"'+id+'"')){URL.revokeObjectURL(URLS[id]);delete URLS[id];delete BLOBS[id];tx('readwrite',s=>s.delete(id)).catch(()=>{})}}
+async function checkSpace(){try{const e=await navigator.storage.estimate();if(e.quota&&e.usage/e.quota>.8)toast('⚠️ O espaço está acabando. Exporte um backup e apague arquivos.')}catch(_){}}
+
+/* ---------- navegação ---------- */
+let R={v:'home'},hist=[],F=null,calMonth=today().slice(0,7),calDay='',album='',timer;
+function go(r){hist.push(R);R=r;render();scrollTo(0,0)}
+function back(){R=hist.pop()||{v:'home'};render()}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),2800)}
+function done(msg){const ok=save();render();if(ok&&msg)toast(msg)}
+
+/* ---------- componentes ---------- */
+const img=(id,cls,alt='')=>URLS[id]?`<img class="${cls}" src="${URLS[id]}" alt="${esc(alt)}">`:'';
+const av=(id,name,cls='')=>img(id,'av '+cls)||`<span class="av ${cls}">${esc([...String(name||'✧')][0].toUpperCase())}</span>`;
+const btn=(a,label,data='',cls='')=>`<button class="btn ${cls}" data-a="${a}" ${data}>${label}</button>`;
+const stat=(v,l)=>`<div class="stat"><b>${typeof v==='number'?fmt(v):esc(v)}</b><span>${l}</span></div>`;
+const header=(title,extra='')=>`<div class="row" style="margin-bottom:12px">${hist.length?btn('back','‹ Voltar','','soft'):''}<h1 class="grow">${title}</h1>${extra}</div>`;
+const sum=(k,f)=>S[k].posts.reduce((t,p)=>t+num(p[f]),0);
+const total=(k,f)=>S[k][f]!=null?num(S[k][f]):sum(k,f);
+const count=k=>S[k].postsCount!=null?num(S[k].postsCount):S[k].posts.length;
+const nComments=p=>p.comments!=null?num(p.comments):p.list.length;
+const sorted=a=>[...a].sort((x,y)=>(y.date+y.time).localeCompare(x.date+x.time));
+const find=(k,id)=>S[k].posts.find(p=>p.id===id);
+const fake='<span class="tag">✧ fictício</span>';
+
+/* ---------- telas ---------- */
+const V={};
+V.home=()=>{const h=new Date().getHours(),g=h<12?'Bom dia':h<18?'Boa tarde':'Boa noite';
+ const last=sorted(Object.keys(NETS).flatMap(k=>S[k].posts.map(p=>({...p,k})))).slice(0,4);
+ return `<div class="row">${av(S.profile.photo,S.profile.name)}<div class="grow"><h1>${g}, ${esc(S.profile.name)} ✨</h1><div class="muted">${esc(new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long',year:'numeric'}))}</div></div><button class="btn soft" data-a="go" data-v="settings" aria-label="Configurações">⚙️</button></div>
+ <div class="muted" style="margin:6px 0 12px">${esc(S.settings.appName)}</div>
+ <div class="card"><label for="thought">💭 Frase ou objetivo de hoje</label><textarea id="thought" data-in="thought" placeholder="Escreva aqui…">${esc(S.thoughts[today()]||'')}</textarea></div>
+ ${totalsHTML()}${btn('go','📊 Ver gráficos','data-v="stats"','soft full')}
+ <h2>Suas redes</h2>${netCards()}
+ <h2>Últimas publicações</h2>${last.map(p=>`<button class="card row" style="width:100%;text-align:left" data-a="post" data-p="${p.k}" data-id="${esc(p.id)}">${img(p.media,'av')||`<span class="av">${NETS[p.k].i}</span>`}<span class="grow"><b>${esc(p.title||p.caption||'Sem título')}</b><br><span class="muted">${NETS[p.k].n} · ${br(p.date)} · ❤️ ${fmt(p.likes)}</span></span></button>`).join('')||`<div class="card muted">Nada publicado ainda.<br>${btn('tab','✨ Criar a primeira','data-v="create"')}</div>`}`};
+function totalsHTML(){const ks=Object.keys(NETS),t=f=>ks.reduce((a,k)=>a+total(k,f),0);
+ return `<div class="stats" style="margin-bottom:10px">${stat(num(S.instagram.followers)+num(S.tiktok.followers)+num(S.twitter.followers),'Seguidores')}${stat(num(S.youtube.subscribers),'Inscritos')}${stat(t('likes'),'Curtidas')}${stat(t('views'),'Visualizações')}${stat(ks.reduce((a,k)=>a+count(k),0),'Publicações')}${stat(S.gallery.length,'Fotos na galeria')}</div>`}
+function netCards(){return Object.entries(NETS).map(([k,n])=>`<button class="card" style="width:100%;text-align:left" data-a="go" data-v="net" data-p="${k}"><div class="row" style="margin-bottom:8px">${av(S[k].photo,S[k].name,'sm')}<b class="grow">${n.i} ${n.n}</b><span>›</span></div><div class="stats">${stat(num(S[k][n.f]),n.fl)}${stat(total(k,'likes'),'Curtidas')}${stat(count(k),n.list)}</div></button>`).join('')}
+V.networks=()=>header('📱 Minhas redes')+'<p class="muted" style="margin-bottom:10px">Toque em uma rede para abrir e editar.</p>'+netCards();
+V.stats=()=>{const colors=['var(--pink)','var(--blue)','var(--lilac)','#f5b8d0'];
+ const chart=(title,f,keys=Object.keys(NETS))=>{const vals=keys.map(f),max=Math.max(1,...vals);return `<div class="card"><h2 style="margin-top:0">${title}</h2>${keys.map((k,i)=>`<div class="row"><span class="grow">${NETS[k].i} ${NETS[k].n}</span><b>${fmt(vals[i])}</b></div><div class="bar"><i style="width:${vals[i]/max*100}%;background:${colors[Object.keys(NETS).indexOf(k)]}"></i></div>`).join('')}</div>`};
+ return header('📊 Estatísticas')+totalsHTML()+chart('Seguidores',k=>num(S[k].followers),['instagram','tiktok','twitter'])+chart('Inscritos',()=>num(S.youtube.subscribers),['youtube'])+chart('Curtidas',k=>total(k,'likes'))+chart('Visualizações',k=>total(k,'views'))+chart('Publicações',count)};
+V.net=({p:k})=>{const s=S[k],n=NETS[k],posts=sorted(s.posts),d=`data-p="${k}"`;
+ const banner=(k==='youtube'||k==='twitter')?(img(s.banner,'banner','Banner')||'<div class="banner"></div>'):'';
+ const handle=k==='youtube'?'':`<div class="muted">@${esc(s.user)}</div>`;
+ const nums=k==='youtube'?stat(num(s.subscribers),'Inscritos')+stat(total(k,'views'),'Visualizações')+stat(count(k),'Vídeos')+stat(total(k,'likes'),'Curtidas')
+  :stat(num(s.followers),'Seguidores')+stat(num(s.following),'Seguindo')+(k==='tiktok'?stat(total(k,'likes'),'Curtidas'):stat(count(k),n.list))+(k==='tiktok'?stat(total(k,'views'),'Visualizações')+stat(count(k),'Vídeos'):'');
+ const circles=(kind,title)=>`<h2>${title}</h2><div class="hscroll"><button class="circle" data-a="circle" data-kind="${kind}"><div class="ring"><div>＋</div></div>Novo</button>${s[kind].map(x=>`<button class="circle" data-a="view" data-kind="${kind}" data-id="${esc(x.id)}"><div class="ring">${img(x.img,'')||'<div>✨</div>'}</div>${esc(x.title)}</button>`).join('')}</div>`;
+ let body;
+ if(k==='instagram'||k==='tiktok')body=`<div class="grid3">${posts.map(x=>`<button class="tile ${k==='tiktok'?'tall':''}" data-a="post" ${d} data-id="${esc(x.id)}">${img(x.media,'',x.caption)||esc(x.caption||x.title||'✨')}<small>${k==='tiktok'?'▶ '+fmt(x.views):'❤ '+fmt(x.likes)}</small></button>`).join('')}</div>`;
+ else if(k==='youtube')body=posts.map(x=>`<button class="card" style="width:100%;text-align:left" data-a="post" ${d} data-id="${esc(x.id)}">${img(x.media,'thumb')||'<div class="thumb">▶️</div>'}<b>${esc(x.title||'Sem título')}</b><div class="muted">${fmt(x.views)} visualizações · ${br(x.date)}</div></button>`).join('');
+ else body=posts.map(x=>`<div class="card"><button style="width:100%;text-align:left" data-a="post" ${d} data-id="${esc(x.id)}"><div class="row">${av(s.photo,s.name,'sm')}<span class="grow"><b>${esc(s.name)}</b> <span class="muted">@${esc(s.user)} · ${br(x.date)}</span></span></div><p class="pre" style="margin:8px 0">${esc(x.caption)}</p>${img(x.media,'photo')}<div class="row muted" style="justify-content:space-between;margin-top:8px"><span>💬 ${fmt(nComments(x))}</span><span>🔁 ${fmt(x.reposts)}</span><span>❤️ ${fmt(x.likes)}</span><span>👁 ${fmt(x.views)}</span></div></button></div>`).join('');
+ return header(`${n.i} ${n.n}`,fake)+banner+`<div class="card"><div class="row">${av(s.photo,s.name,'big')}<div class="grow"><b>${esc(s.name)}</b>${handle}</div></div><p class="pre" style="margin:10px 0">${esc(s.bio)}</p><div class="stats">${nums}</div><div class="row wrap" style="margin-top:12px">${btn('editNet','✏️ Editar perfil e números',d,'soft grow')}${btn('newPost',`＋ Novo ${n.post==='vídeo'?'vídeo':'post'}`,d,'pink grow')}</div></div>`
+ +(k==='instagram'?circles('stories','Stories')+circles('highlights','Destaques'):'')
+ +(k==='youtube'?`<h2>Playlists</h2><div class="row wrap">${s.playlists.map(x=>btn('go',`🎞 ${esc(x.title)} (${x.videos.filter(i=>find(k,i)).length})`,`data-v="playlist" data-id="${esc(x.id)}"`,'soft')).join('')}${btn('playlist','＋ Playlist','','blue')}</div>`:'')
+ +`<h2>${k==='twitter'?'Timeline':n.list}</h2>`+(posts.length?body:'<div class="card muted">Ainda não há nada aqui.</div>')};
+V.playlist=({id})=>{const l=S.youtube.playlists.find(x=>x.id===id);if(!l)return header('Playlist');
+ return header('🎞 '+esc(l.title),btn('playlist','✏️ Editar',`data-id="${esc(id)}"`,'soft'))+(l.videos.map(i=>find('youtube',i)).filter(Boolean).map(x=>`<button class="card" style="width:100%;text-align:left" data-a="post" data-p="youtube" data-id="${esc(x.id)}">${img(x.media,'thumb')||'<div class="thumb">▶️</div>'}<b>${esc(x.title||'Sem título')}</b></button>`).join('')||'<div class="card muted">Playlist vazia. Toque em Editar para escolher vídeos.</div>')};
+V.post=({p:k,id})=>{const x=find(k,id),s=S[k];if(!x)return header('Publicação removida');const d=`data-p="${k}" data-id="${esc(id)}"`;
+ const media=URLS[x.video]?`<video class="photo" src="${URLS[x.video]}" controls playsinline ${URLS[x.media]?`poster="${URLS[x.media]}"`:''}></video>`:img(x.media,'photo',x.title)||(k==='youtube'||k==='tiktok'?'<div class="thumb">▶️</div>':'');
+ const nums=[['❤️ Curtidas',x.likes],['👁 Visualizações',x.views],[k==='twitter'?'💬 Respostas':'💬 Comentários',nComments(x)],['↗️ Compart.',x.shares]];if(k==='twitter')nums.push(['🔁 Reposts',x.reposts]);
+ return header(NETS[k].n,fake)+`<div class="card"><div class="row">${av(s.photo,s.name,'sm')}<div class="grow"><b>${esc(s.name)}</b><div class="muted">${br(x.date)} às ${esc(x.time)}</div></div></div><div style="margin:10px 0">${media}</div>${x.title?`<b>${esc(x.title)}</b>`:''}<p class="pre">${esc(x.caption)}</p>${x.desc?`<p class="pre muted">${esc(x.desc)}</p>`:''}<div class="stats" style="margin-top:10px">${nums.map(([l,v])=>stat(num(v),l)).join('')}</div><div class="row" style="margin-top:12px">${btn('editPost','✏️ Editar',d,'grow')}${btn('delPost','🗑 Excluir',d,'pink grow')}</div></div>
+ <h2>${k==='twitter'?'Respostas':'Comentários'}</h2>${x.list.map(c=>`<div class="card"><div class="row">${av(c.photo,c.name,'sm')}<div class="grow"><b>${esc(c.name)}</b><div class="pre">${esc(c.text)}</div><div class="muted">❤️ ${fmt(c.likes)}</div></div><button class="btn soft" data-a="comment" ${d} data-c="${esc(c.id)}" aria-label="Editar comentário">✏️</button></div></div>`).join('')}${btn('comment','＋ Adicionar comentário',d,'blue full')}`};
+V.create=()=>header('✨ Criar')+'<p class="muted" style="margin-bottom:10px">O que vamos publicar hoje?</p>'+Object.entries(NETS).map(([k,n],i)=>btn('newPost',`${n.i} ${n.post==='vídeo'?'Vídeo':n.post==='postagem'?'Postagem':'Publicação'} para ${n.n}`,`data-p="${k}" style="margin-bottom:12px;min-height:64px"`,['pink','blue','','soft'][i]+' full')).join('');
+V.diary=()=>{const [y,m]=calMonth.split('-').map(Number),first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate(),has=new Set(S.diary.map(e=>e.date));
+ let cells='DSTQQSS'.split('').map(c=>`<b class="muted">${c}</b>`).join('')+'<span></span>'.repeat(first);
+ for(let i=1;i<=days;i++){const day=calMonth+'-'+pad(i);cells+=`<button data-a="day" data-d="${day}" class="${has.has(day)?'has':''} ${calDay===day?'sel':''}">${i}</button>`}
+ const list=sorted(S.diary).filter(e=>!calDay||e.date===calDay);
+ return header('📖 Meu diário')+btn('newPage','＋ Nova página','','pink full')+`<div class="card" style="margin-top:12px"><div class="row">${btn('month','‹','data-n="-1" aria-label="Mês anterior"','soft')}<b class="grow" style="text-align:center">${esc(new Date(y,m-1,1).toLocaleDateString('pt-BR',{month:'long',year:'numeric'}))}</b>${btn('month','›','data-n="1" aria-label="Próximo mês"','soft')}</div><div class="cal" style="margin-top:8px">${cells}</div>${calDay?btn('day','Mostrar todas as páginas','data-d=""','soft full'):''}</div>`
+ +(list.map(e=>`<button class="card" style="width:100%;text-align:left" data-a="go" data-v="page" data-id="${esc(e.id)}"><b>${esc(e.title||'Sem título')}</b><div class="muted">${br(e.date)} às ${esc(e.time)}${e.photos.length?' · 📷 '+e.photos.length:''}</div><div class="muted">${esc(e.text.slice(0,90))}</div></button>`).join('')||'<div class="card muted">Nenhuma página aqui. Que tal escrever a primeira? 🌙</div>')};
+V.page=({id})=>{const e=S.diary.find(x=>x.id===id);if(!e)return header('Página removida');const d=`data-id="${esc(id)}"`;
+ return header('📖 Página',btn('delPage','🗑',d+' aria-label="Excluir página"','soft'))+`<div class="muted">${br(e.date)} às ${esc(e.time)} · 🔒 salva sozinha</div><label for="pt">Título</label><input type="text" id="pt" data-in="title" ${d} value="${esc(e.title)}" placeholder="Um sonho, um dia especial…"><label for="px">Texto</label><textarea class="diary" id="px" data-in="text" ${d} placeholder="Querido diário…">${esc(e.text)}</textarea><label for="pd">Data</label><input type="date" id="pd" data-in="date" ${d} value="${esc(e.date)}">
+ <h2>Fotos</h2><div class="grid3">${e.photos.map((p,i)=>`<button class="tile" data-a="diaryPhoto" ${d} data-n="${i}">${img(p,'')}</button>`).join('')}</div><div style="margin-top:10px">${btn('addDiaryPhoto','📷 Adicionar foto',d,'blue full')}</div><div style="margin-top:10px">${btn('back','✓ Salvar e voltar','','full')}</div>`};
+V.profile=()=>{const p=S.profile;return header('👤 Meu perfil',btn('go','⚙️','data-v="settings" aria-label="Configurações"','soft'))+`<div class="card" style="text-align:center">${av(p.photo,p.name,'big')}<h1>${esc(p.name)}</h1><p class="pre">${esc(p.bio)}</p>${p.about?`<p class="pre muted" style="margin-top:8px">${esc(p.about)}</p>`:''}<div style="margin-top:12px">${btn('editProfile','✏️ Editar perfil')}</div></div>${totalsHTML()}${btn('go','📊 Ver estatísticas completas','data-v="stats"','soft full')}
+ <h2>Galeria</h2>${S.gallery.length?`<div class="grid3">${S.gallery.slice(0,6).map(g=>`<div class="tile">${img(g.id,'')}</div>`).join('')}</div>`:''}<div style="margin-top:10px">${btn('go','🖼 Abrir galeria','data-v="gallery"','blue full')}</div>`};
+V.gallery=()=>{const albums=[...new Set(S.gallery.map(g=>g.album).filter(Boolean))];if(!albums.includes(album))album='';
+ const list=S.gallery.filter(g=>!album||g.album===album);
+ return header('🖼 Galeria')+btn('upload','📷 Adicionar fotos do celular','','pink full')+(albums.length?`<div class="hscroll" style="margin-top:8px">${['',...albums].map(a=>btn('album',esc(a||'Todas'),`data-n="${esc(a)}"`,a===album?'':'soft')).join('')}</div>`:'')+`<div class="grid3" style="margin-top:10px">${list.map(g=>`<button class="tile" data-a="photo" data-id="${esc(g.id)}">${img(g.id,'',g.album||'Foto')}</button>`).join('')}</div>${list.length?'':'<div class="card muted">Sua galeria está vazia.</div>'}<p class="muted" style="margin-top:10px">Toque em uma foto para ver, mover ou excluir.</p>`};
+V.settings=()=>{const c=S.settings;return header('⚙️ Configurações')+`<div class="card">${btn('editApp','✏️ Nome do app e aparência','','full')}<div style="height:8px"></div>${btn('editProfile','🖼 Alterar foto de perfil','','soft full')}</div>
+ <div class="card"><b>Modo</b><div class="row" style="margin-top:8px">${[['auto','Automático'],['light','Claro'],['dark','Escuro']].map(([v,l])=>btn('theme',l,`data-n="${v}"`,(c.theme===v?'':'soft')+' grow')).join('')}</div></div>
+ <div class="card"><b>Backup</b><p class="muted" id="space">Seus dados ficam só neste aparelho. Exporte um backup de vez em quando.</p>${btn('export','⬇️ Exportar dados','','blue full')}<div style="height:8px"></div>${btn('import','⬆️ Importar backup','','soft full')}</div>
+ <div class="card"><b>Instalar no celular</b><p class="muted">iPhone (Safari): botão Compartilhar › “Adicionar à Tela de Início”.<br>Android (Chrome): menu ⋮ › “Instalar app” ou “Adicionar à tela inicial”.</p></div>
+ <div class="card">${btn('reset','↺ Restaurar configurações','','soft full')}<div style="height:8px"></div>${btn('wipe','🗑 Apagar tudo','','pink full')}</div>`};
+
+/* ---------- render ---------- */
+function applyTheme(){const c=S.settings,r=document.documentElement;document.title=c.appName;
+ r.dataset.theme=c.theme==='auto'?(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):c.theme;
+ [['--blue',c.c1],['--lilac',c.c2],['--pink',c.c3]].forEach(([k,v])=>/^#[0-9a-f]{6}$/i.test(v)&&r.style.setProperty(k,v))}
+function render(){applyTheme();$('#app').innerHTML=`<div class="fade">${(V[R.v]||V.home)(R)}</div>`;
+ const cur={net:'networks',post:'networks',playlist:'networks',page:'diary',gallery:'profile',settings:'profile',stats:'home'}[R.v]||R.v;
+ $('#nav').innerHTML=[['home','🏠','Início'],['networks','📱','Redes'],['create','✨','Criar'],['diary','📖','Diário'],['profile','👤','Meu perfil']].map(([v,i,l])=>`<button data-a="tab" data-v="${v}" class="${cur===v?'on':''}"><span>${i}</span>${l}</button>`).join('');
+ if(R.v==='settings')navigator.storage?.estimate?.().then(e=>{const el=$('#space');if(el&&e.quota)el.textContent+=` Em uso: ${(e.usage/1048576).toFixed(1)} MB de ${Math.round(e.quota/1048576)} MB.`})}
+
+/* ---------- janelas ---------- */
+function sheet(html){$('#sheet').innerHTML=`<div class="panel">${html}</div>`;$('#sheet').classList.add('open')}
+function closeSheet(){$('#sheet').classList.remove('open');$('#sheet').innerHTML='';F=null}
+function ask(msg,label,fn){F={confirm:fn};sheet(`<h2 style="margin-top:0">${esc(msg)}</h2><div class="actions">${btn('close','Cancelar','','soft')}${btn('yes',label,'','pink')}</div>`)}
+/* campos: [chave, rótulo, tipo, opções] */
+function form(title,fields,values,onSave,extra=''){F={title,fields,values:{...values},onSave,extra,pick:null};
+ for(const [k,,t] of fields)if(t==='num'||t==='auto')F.values[k]=values[k]==null?'':String(values[k]);drawForm()}
+function drawForm(){const top=$('#sheet .panel')?.scrollTop||0,v=F.values;
+ const html=F.fields.map(([k,l,t,o])=>{const id='f_'+k,at=`id="${id}" data-f="${k}"`;let c;
+  if(t==='area')c=`<textarea ${at}>${esc(v[k])}</textarea>`;
+  else if(t==='num'||t==='auto')c=`<input type="text" ${at} value="${esc(v[k])}" placeholder="${t==='auto'?'Automático (ou digite um número)':'0 (aceita “2 milhões”, “500 mil”)'}"><div class="muted" id="h_${k}">${hint(v[k])}</div>`;
+  else if(t==='select')c=`<select ${at}>${o.map(([a,b])=>`<option value="${esc(a)}" ${a===v[k]?'selected':''}>${esc(b)}</option>`).join('')}</select>`;
+  else if(t==='multi')return `<label>${l}</label>${o.map(([a,b])=>`<label class="check"><input type="checkbox" data-multi="${k}" value="${esc(a)}" ${v[k].includes(a)?'checked':''}>${esc(b)}</label>`).join('')||'<div class="muted">Crie vídeos primeiro.</div>'}`;
+  else if(t==='image'||t==='video')c=`${t==='image'?img(v[k],'photo'):URLS[v[k]]?`<video class="photo" src="${URLS[v[k]]}" controls></video>`:''}<div class="row wrap" style="margin-top:6px">${btn('pickFile',t==='image'?'📷 Do celular':'🎬 Escolher vídeo',`data-k="${k}" data-t="${t}"`,'blue')}${t==='image'&&S.gallery.length?btn('pickGal','🖼 Da galeria',`data-k="${k}"`,'soft'):''}${v[k]?btn('clear','Remover',`data-k="${k}"`,'soft'):''}</div>${F.pick===k?`<div class="grid3" style="margin-top:8px">${S.gallery.map(g=>`<button class="tile" data-a="choose" data-k="${k}" data-id="${esc(g.id)}">${img(g.id,'','Escolher')}</button>`).join('')}</div>`:''}`;
+  else c=`<input type="${t||'text'}" ${at} value="${esc(v[k])}">`;
+  return `<label for="${id}">${l}</label>${c}`}).join('');
+ sheet(`<h2 style="margin-top:0">${esc(F.title)}</h2>${html}${F.extra}<div class="actions">${btn('close','Cancelar','','soft')}${btn('saveForm','✓ Salvar')}</div>`);$('#sheet .panel').scrollTop=top}
+function hint(t){const n=parseNum(t);return n===null?'':Number.isNaN(n)?'⚠️ Não entendi esse número':'= '+n.toLocaleString('pt-BR')}
+function submit(){const out={...F.values};for(const [k,l,t] of F.fields)if(t==='num'||t==='auto'){const n=parseNum(out[k]);if(Number.isNaN(n)){toast('Confira o número em “'+l+'”');return}out[k]=n===null?(t==='auto'?null:0):n}
+ const fn=F.onSave;closeSheet();fn(out)}
+function pickFiles(accept,multiple,fn){const i=document.createElement('input');i.type='file';i.accept=accept;i.multiple=multiple;i.hidden=true;i.onchange=()=>{fn([...i.files]);i.remove()};document.body.appendChild(i);i.click()}
+function toGallery(id){if(id&&!S.gallery.some(g=>g.id===id))S.gallery.unshift({id,album:''})}
+
+/* ---------- formulários ---------- */
+function editNet(k){const n=NETS[k],yt=k==='youtube';
+ const f=[['name',yt?'Nome do canal':'Nome de exibição'],...(yt?[]:[['user','Nome de usuário']]),['photo','Foto de perfil','image'],...(yt||k==='twitter'?[['banner','Banner','image']]:[]),['bio',yt?'Descrição':'Biografia','area'],[n.f,n.fl,'num'],...(yt?[]:[['following','Seguindo','num']]),['likes','Curtidas totais','auto'],['views','Visualizações totais','auto'],['postsCount','Quantidade de '+n.list.toLowerCase(),'auto']];
+ form('Editar '+n.n,f,S[k],o=>{Object.assign(S[k],o);done('Perfil salvo ✨')})}
+function postForm(k,x){const isNew=!x;x=x||{id:uid(),media:'',video:'',title:'',caption:'',desc:'',date:today(),time:now(),likes:0,views:0,comments:null,shares:0,reposts:0,list:[]};
+ const vid=k==='youtube'||k==='tiktok';
+ const f=[...(isNew?[['net','Plataforma','select',Object.entries(NETS).map(([a,b])=>[a,b.n])]]:[]),['media',vid?'Miniatura':'Foto','image'],...(vid?[['video','Vídeo (opcional)','video']]:[]),...(k==='youtube'?[['title','Título'],['desc','Descrição','area']]:[['caption',k==='twitter'?'O que está acontecendo?':'Legenda','area']]),
+ ...(k==='instagram'||k==='tiktok'?[['title','Título (opcional)']]:[]),['date','Data','date'],['time','Horário','time'],['likes','Curtidas','num'],['views','Visualizações','num'],['comments',k==='twitter'?'Número de respostas':'Número de comentários','auto'],['shares','Compartilhamentos','num'],...(k==='twitter'?[['reposts','Reposts','num']]:[])];
+ form((isNew?'Criar ':'Editar ')+NETS[k].post,f,{...x,net:k},o=>{const net=o.net||k;delete o.net;Object.assign(x,o);toGallery(x.media);if(isNew){S[net].posts.push(x);R={v:'post',p:net,id:x.id};hist=[{v:'home'},{v:'net',p:net}]}gc();done(isNew?'Publicado em '+NETS[net].n+' ✨':'Alterações salvas')});
+ if(isNew)F.switchNet=net=>{const keep=F.values;postForm(net);for(const key in keep)if(key in F.values&&key!=='net')F.values[key]=keep[key];drawForm()}}
+function commentForm(k,pid,cid){const x=find(k,pid),c=x.list.find(a=>a.id===cid);
+ form(c?'Editar comentário':'Novo comentário',[['name','Quem comentou (personagem)'],['photo','Foto (opcional)','image'],['text','Comentário','area'],['likes','Curtidas do comentário','num']],c||{name:'',photo:'',text:'',likes:0},o=>{if(!o.text.trim())return toast('O comentário estava vazio.');o.name=o.name.trim()||'fã_estelar';if(c)Object.assign(c,o);else x.list.push({...o,id:uid()});toGallery(o.photo);done('Comentário salvo')},c?`<div style="margin-top:12px">${btn('delComment','🗑 Excluir comentário',`data-p="${k}" data-id="${esc(pid)}" data-c="${esc(cid)}"`,'pink full')}</div>`:'')}
+function circleForm(kind,id){const a=S.instagram[kind],x=a.find(i=>i.id===id),name=kind==='stories'?'story':'destaque';
+ form((x?'Editar ':'Novo ')+name,[['img','Foto','image'],['title','Nome ou texto']],x||{img:'',title:''},o=>{if(x)Object.assign(x,o);else a.push({...o,id:uid()});toGallery(o.img);gc();done('Salvo ✨')})}
+
+/* ---------- backup ---------- */
+const toDataURL=b=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=()=>no(r.error);r.readAsDataURL(b)});
+function fromDataURL(u){const m=/^data:([^,]*?);base64,(.*)$/.exec(u);if(!m)throw new Error('mídia inválida');const b=atob(m[2]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:m[1]})}
+async function buildBackup(){const media=[];for(const id in BLOBS)media.push({id,data:await toDataURL(BLOBS[id])});return JSON.stringify({app:'myuniverse',version:1,state:S,media})}
+async function exportData(){try{toast('Preparando backup…');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await buildBackup()],{type:'application/json'}));a.download='my-universe-backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000);toast('Backup gerado. Confira seus downloads.')}catch(e){toast('⚠️ Não foi possível gerar o backup.')}}
+async function restore(text){let data,media;try{data=JSON.parse(text);if(data.app!=='myuniverse'||!data.state||!Array.isArray(data.media))throw 0;
+  media=data.media.map(m=>{if(!/^m[a-z0-9]+$/.test(m.id))throw 0;return{id:m.id,blob:fromDataURL(m.data)}})}catch(e){toast('⚠️ Este arquivo não é um backup válido.');return}
+ try{if(media.length)await tx('readwrite',s=>{let r;media.forEach(m=>r=s.put(m));return r})}catch(e){toast('⚠️ Sem espaço para importar. Nada foi alterado.');return}
+ const old=S;S=normalize(data.state);blocked=false;if(!save()){S=old;return}media.forEach(m=>register(m.id,m.blob));gc();hist=[];R={v:'home'};render();toast('Backup restaurado ✨')}
+
+/* ---------- ações (delegação) ---------- */
+const A={
+ tab:d=>{hist=[];R={v:d.v};calDay='';render();scrollTo(0,0)},go:d=>go({v:d.v,p:d.p,id:d.id}),back,
+ post:d=>go({v:'post',p:d.p,id:d.id}),editNet:d=>editNet(d.p),newPost:d=>postForm(d.p),editPost:d=>postForm(d.p,find(d.p,d.id)),
+ delPost:d=>ask('Excluir esta publicação?','Excluir',()=>{S[d.p].posts=S[d.p].posts.filter(x=>x.id!==d.id);gc();R=hist.pop()||{v:'home'};done('Publicação excluída')}),
+ comment:d=>commentForm(d.p,d.id,d.c),
+ delComment:d=>ask('Excluir este comentário?','Excluir',()=>{const x=find(d.p,d.id);x.list=x.list.filter(c=>c.id!==d.c);gc();done('Comentário excluído')}),
+ circle:d=>circleForm(d.kind),editCircle:d=>circleForm(d.kind,d.id),
+ view:d=>{const x=S.instagram[d.kind].find(i=>i.id===d.id);F={};sheet(`${img(x.img,'photo')}<h2>${esc(x.title)}</h2><div class="actions">${btn('close','Fechar','','soft')}${btn('editCircle','✏️ Editar',`data-kind="${d.kind}" data-id="${esc(d.id)}"`)}${btn('delCircle','🗑',`data-kind="${d.kind}" data-id="${esc(d.id)}" aria-label="Excluir"`,'pink')}</div>`)},
+ delCircle:d=>ask('Excluir este item?','Excluir',()=>{S.instagram[d.kind]=S.instagram[d.kind].filter(i=>i.id!==d.id);gc();done('Excluído')}),
+ playlist:d=>{const l=S.youtube.playlists.find(x=>x.id===d.id);form(l?'Editar playlist':'Nova playlist',[['title','Nome'],['videos','Vídeos','multi',sorted(S.youtube.posts).map(p=>[p.id,p.title||'Sem título'])]],l?{title:l.title,videos:[...l.videos]}:{title:'',videos:[]},o=>{o.title=o.title.trim()||'Minha playlist';if(l)Object.assign(l,o);else S.youtube.playlists.push({...o,id:uid()});done('Playlist salva')},l?`<div style="margin-top:12px">${btn('delPlaylist','🗑 Excluir playlist',`data-id="${esc(l.id)}"`,'pink full')}</div>`:'')},
+ delPlaylist:d=>ask('Excluir esta playlist? Os vídeos continuam no canal.','Excluir',()=>{S.youtube.playlists=S.youtube.playlists.filter(x=>x.id!==d.id);R=hist.pop()||{v:'home'};done('Playlist excluída')}),
+ newPage:()=>{const e={id:uid(),title:'',text:'',date:calDay||today(),time:now(),photos:[]};S.diary.push(e);save();go({v:'page',id:e.id})},
+ delPage:d=>ask('Excluir esta página do diário?','Excluir',()=>{S.diary=S.diary.filter(e=>e.id!==d.id);gc();R=hist.pop()||{v:'diary'};done('Página excluída')}),
+ addDiaryPhoto:d=>{F={};sheet(`<h2 style="margin-top:0">Adicionar foto</h2>${btn('diaryUpload','📷 Do celular',`data-id="${esc(d.id)}"`,'blue full')}<div class="grid3" style="margin-top:10px">${S.gallery.map(g=>`<button class="tile" data-a="diaryGal" data-id="${esc(d.id)}" data-m="${esc(g.id)}">${img(g.id,'','Escolher')}</button>`).join('')}</div><div class="actions">${btn('close','Cancelar','','soft')}</div>`)},
+ diaryUpload:d=>pickFiles('image/*',true,async files=>{const e=S.diary.find(x=>x.id===d.id);for(const f of files){const id=await addMedia(f);if(id)e.photos.push(id)}closeSheet();done('Foto adicionada')}),
+ diaryGal:d=>{S.diary.find(x=>x.id===d.id).photos.push(d.m);closeSheet();done('Foto adicionada')},
+ diaryPhoto:d=>{const e=S.diary.find(x=>x.id===d.id);F={};sheet(`${img(e.photos[d.n],'photo')}<div class="actions">${btn('close','Fechar','','soft')}${btn('delDiaryPhoto','Remover da página',`data-id="${esc(d.id)}" data-n="${d.n}"`,'pink')}</div>`)},
+ delDiaryPhoto:d=>{S.diary.find(x=>x.id===d.id).photos.splice(+d.n,1);closeSheet();gc();done('Foto removida')},
+ month:d=>{const [y,m]=calMonth.split('-').map(Number),x=new Date(y,m-1+ +d.n,1);calMonth=x.getFullYear()+'-'+pad(x.getMonth()+1);calDay='';render()},
+ day:d=>{calDay=d.d===calDay?'':d.d;render()},
+ editProfile:()=>form('Editar perfil',[['name','Nome'],['photo','Foto de perfil','image'],['bio','Biografia','area'],['about','Apresentação pessoal','area']],S.profile,o=>{o.name=o.name.trim()||'Estrela';Object.assign(S.profile,o);toGallery(o.photo);gc();done('Perfil salvo ✨')}),
+ editApp:()=>form('Nome e aparência',[['appName','Nome do aplicativo'],['c1','Cor azul','color'],['c2','Cor lilás','color'],['c3','Cor rosa','color']],S.settings,o=>{o.appName=o.appName.trim()||'My Universe ✧';Object.assign(S.settings,o);done('Aparência salva')}),
+ theme:d=>{S.settings.theme=d.n;done('Modo alterado')},
+ upload:()=>pickFiles('image/*',true,async files=>{let n=0;for(const f of files){const id=await addMedia(f);if(id){toGallery(id);n++}}if(n)done(n+' foto(s) adicionada(s)')}),
+ album:d=>{album=d.n;render()},
+ photo:d=>{const g=S.gallery.find(x=>x.id===d.id);F={};sheet(`${img(g.id,'photo')}<div class="muted">${g.album?'Álbum: '+esc(g.album):'Sem álbum'}</div><div class="row wrap" style="margin-top:8px">${btn('movePhoto','📁 Álbum',`data-id="${esc(g.id)}"`,'soft')}${btn('firstPhoto','⬆️ Mover para o início',`data-id="${esc(g.id)}"`,'soft')}</div><div class="actions">${btn('close','Fechar','','soft')}${btn('delPhoto','🗑 Excluir',`data-id="${esc(g.id)}"`,'pink')}</div>`)},
+ movePhoto:d=>{const g=S.gallery.find(x=>x.id===d.id);form('Organizar foto',[['album','Nome do álbum (vazio = nenhum)']],g,o=>{g.album=o.album.trim();done('Foto organizada')})},
+ firstPhoto:d=>{const i=S.gallery.findIndex(x=>x.id===d.id);S.gallery.unshift(...S.gallery.splice(i,1));closeSheet();done('Movida para o início')},
+ delPhoto:d=>ask('Excluir da galeria? Publicações e páginas que usam a foto continuam com ela.','Excluir',()=>{S.gallery=S.gallery.filter(g=>g.id!==d.id);gc();done('Foto excluída da galeria')}),
+ pickFile:d=>{const f=F;pickFiles(d.t+'/*',false,async files=>{if(!files[0])return;const id=await addMedia(files[0]);if(id&&F===f){F.values[d.k]=id;F.pick=null;drawForm()}})},
+ pickGal:d=>{F.pick=F.pick===d.k?null:d.k;drawForm()},choose:d=>{F.values[d.k]=d.id;F.pick=null;drawForm()},clear:d=>{F.values[d.k]='';drawForm()},
+ saveForm:submit,close:()=>{closeSheet();gc()},yes:()=>{const fn=F.confirm;closeSheet();fn()},
+ export:exportData,
+ import:()=>pickFiles('.json,application/json',false,async files=>{if(!files[0])return;const text=await files[0].text();ask('Importar este backup? Ele substitui tudo o que está no app agora.','Importar',()=>restore(text))}),
+ reset:()=>ask('Voltar nome, cores e modo ao padrão? Seu conteúdo não muda.','Restaurar',()=>{S.settings=defaults().settings;done('Configurações restauradas')}),
+ wipe:()=>ask('Apagar TUDO: perfis, publicações, diário e fotos? Não dá para desfazer.','Apagar tudo',()=>{S=defaults();blocked=false;gc();hist=[];R={v:'home'};done('Universo reiniciado')})
+};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el){A[el.dataset.a]?.(el.dataset);return}if(e.target.id==='sheet'){closeSheet();gc()}});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
+ if(d.f&&F){F.values[d.f]=t.value;const h=$('#h_'+d.f);if(h)h.textContent=hint(t.value);if(d.f==='net'&&F.switchNet)F.switchNet(t.value)}
+ else if(d.multi&&F){const a=F.values[d.multi];t.checked?a.push(t.value):a.splice(a.indexOf(t.value),1)}
+ else if(d.in==='thought'){S.thoughts[today()]=t.value;save()}
+ else if(d.in){const x=S.diary.find(a=>a.id===d.id);if(x&&(d.in!=='date'||t.value)){x[d.in]=t.value;save()}}});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+addEventListener('storage',e=>{if(e.key===KEY)location.reload()});
+if('serviceWorker' in navigator&&location.protocol!=='file:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+(async()=>{load();try{db=await openDB();(await tx('readonly',s=>s.getAll())).forEach(m=>register(m.id,m.blob))}catch(e){toast('⚠️ Este navegador bloqueou o armazenamento de fotos.')}
+ render();navigator.storage?.persist?.().catch(()=>{});checkSpace()})();
+</script>
+</body>
+</html>
