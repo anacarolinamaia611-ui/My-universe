@@ -1,0 +1,12 @@
+'use strict';
+const CACHE='myuniverse-v1';
+const SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const FONT='https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap';
+self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll(SHELL);await c.add(FONT).catch(()=>{});await self.skipWaiting()})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('myuniverse-')&&k!==CACHE)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
+ const ok=u.origin===location.origin||u.hostname==='fonts.googleapis.com'||u.hostname==='fonts.gstatic.com';
+ if(e.request.method!=='GET'||!ok)return;
+ e.respondWith((async()=>{const c=await caches.open(CACHE),hit=await c.match(e.request,{ignoreSearch:u.origin===location.origin});
+  const net=fetch(e.request).then(async r=>{if(r.ok||r.type==='opaque')await c.put(e.request,r.clone()).catch(()=>{});return r});
+  if(hit){e.waitUntil(net.catch(()=>{}));return hit}return net})())});
